@@ -1,0 +1,14 @@
+/* Modified by Herndon Dryhurst Studio for T3RM1NAT0R in 2026. */
+.button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; height:37px; padding:0 13px;
+  border:0; border-radius:7px; color:var(--ink); background:var(--chrome); box-shadow:var(--rim);
+  text-shadow:0 1px 1px #fffb; font-size:11px; font-weight:700; letter-spacing:.075em; text-transform:uppercase;
+  cursor:pointer; white-space:nowrap;
+  & svg {font-size:16px;filter:drop-shadow(0 1px 0 #ffffff87);}
+  &:hover:not(:disabled){filter:brightness(1.065);}
+  &:active:not(:disabled), &.selected {box-shadow:var(--recess);background:linear-gradient(#41443f,#676967);color:var(--led);text-shadow:var(--engraved);transform:translateY(1px);}
+  &:disabled {opacity:.55;}
+}
+.iconOnly {width:37px;padding:0;}
+.withIcon {padding-left:9px;}
+.primary svg {color:#118418;filter:drop-shadow(0 0 3px #61ee4a75);}

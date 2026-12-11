@@ -1,0 +1,17 @@
+{
+  "name": "t3rm1nat0r",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "common/react_ui",
+    "hello_a2a/ui"
+  ],
+  "scripts": {
+    "lint": "npm run lint --workspaces --if-present",
+    "fix": "npm run fix --workspaces --if-present"
+  },
+  "devDependencies": {
+    "gts": "^7.0.0"
+  },
+  "prettier": "gts/.prettierrc.json"
+}

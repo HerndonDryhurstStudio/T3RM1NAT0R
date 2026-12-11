@@ -1,0 +1,299 @@
+/* Modified by Herndon Dryhurst Studio for T3RM1NAT0R in 2026. */
+@import '../../../common/react_ui/styles/shared.css';
+
+:root {
+  --a2a-sand-100: #ece9e5;
+  --a2a-sand-150: #e7e1dd;
+  --a2a-sand-200: #e4dfd9;
+  --a2a-sand-400: #c8c2bc;
+  --a2a-gray-400: #a3a3a5;
+  --a2a-gray-600: #5f6368;
+  --a2a-gray-800: #343432;
+  --a2a-gray-850: #252523;
+  --a2a-gray-900: #1C1C1B;
+  --a2a-gray-950: #111013;
+  --a2a-red: #ef4444;
+  --a2a-orange: #305832;
+  --a2a-yellow: #a7ff89;
+  --a2a-green: #315335;
+  --a2a-lcd-font: 'Electrolize', system-ui, sans-serif;
+  --a2a-mono-font: 'Google Sans Mono', 'Google Sans Code', ui-monospace, monospace;
+}
+
+html {
+  background: var(--a2a-sand-100);
+  font-family: 'Google Sans', system-ui, sans-serif;
+  font-size: 12px;
+}
+
+* {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input:not([type]),
+input[type='text'],
+input[type='number'],
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+#root,
+fieldset,
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+fieldset {
+  border: 1px solid var(--a2a-sand-400);
+  border-radius: 16px;
+  margin: 0;
+  padding: 8px 12px 12px;
+  /* WebKit counts the legend toward a fieldset's gap, leaving extra space at the bottom. */
+  gap: 0;
+}
+
+fieldset > :not(legend) + * {
+  margin-top: 8px;
+}
+
+/* Kitchen sink only: undoes shared.css's reset so its native controls still
+   look like controls. Remove with the kitchen sink. */
+button, select, input {
+  background-color: revert;
+  background-image: revert;
+  border-width: revert;
+  border-style: revert;
+  border-color: revert;
+  padding: revert;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+legend {
+  padding: 0 8px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+p,
+dl,
+pre {
+  margin: 0;
+}
+
+output {
+  font-family: ui-monospace, monospace;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Small caps for legends, captions and tabs. */
+legend,
+.caption,
+.textButton {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+legend,
+.caption {
+  color: var(--a2a-gray-400);
+}
+
+.textButton {
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+}
+
+.textButton:hover {
+  background: color-mix(in srgb, var(--a2a-gray-400) 35%, transparent);
+}
+
+.textButton[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--a2a-gray-400) 60%, transparent);
+  color: var(--a2a-gray-900);
+}
+
+/* A `.textButton` in a row of tabs, 4px apart. */
+.tab {
+  position: relative;
+}
+
+/* Horizontally half the gap, so neighbours' hit areas don't overlap. */
+.tab::before {
+  content: '';
+  position: absolute;
+  inset: -6px -2px;
+}
+
+.tab[aria-pressed='true'] {
+  background: var(--a2a-yellow);
+  color: var(--a2a-gray-900);
+}
+
+.panel {
+  box-sizing: border-box;
+  border-radius: 13px;
+  color: white;
+  -webkit-font-smoothing: antialiased;
+}
+
+.panelOutset {
+  background: linear-gradient(#1c1c1b, #181818);
+}
+
+/* Dark button inside a .panel. Width, height and padding come from each
+   button's own class. The lighting follows the Figma export: lit from above,
+   shadow cast down and to the right. */
+.panelButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(#2d2d2b, #242423);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.025),
+    inset 0 1px 1px rgb(255 255 255 / 0.075),
+    inset 0 -1px 1px rgb(0 0 0 / 0.35),
+    2px 3px 5px rgb(0 0 0 / 0.65);
+  color: #c4c4c7;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(#373735, #2e2e2c);
+  }
+
+  /* Recessed: while clicked, or while a toggle is on. */
+  &:active:not(:disabled),
+  &[aria-pressed='true'] {
+    background: linear-gradient(#171716, #21211f);
+    box-shadow:
+      inset 0 0 0 0.5px rgb(0 0 0 / 0.65),
+      inset 0 1px 5px rgb(0 0 0 / 0.8),
+      inset -1px -1px 2px rgb(255 255 255 / 0.045),
+      0 1px 1px rgb(255 255 255 / 0.045);
+    color: #dedede;
+  }
+
+  &[aria-pressed='true']:hover:not(:active) {
+    background: linear-gradient(#222221, #2c2c2a);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+/* A control the loaded model doesn't support. */
+.unavailable {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+:root {
+  --ink: #1d4326;
+  --led: #b6ff9e;
+  --lit: #89ff58;
+  --engraved: 0 1px 1px #101610, 0 0 3px #142114d6, 0 0 7px #243a1994;
+  --chrome: linear-gradient(112deg,#fff8,transparent 19%,#62686824 31%,#ffffff72 50%,transparent 68%,#5d616521 83%,#fff5),
+    linear-gradient(#fff,#b9bdbe 7%,#f7f8f8 14%,#d1d4d5 45%,#babebf 67%,#d5d7d6 83%,#929597 94%,#f8f8f7);
+  --plate: linear-gradient(180deg,#12161836,#191e213b);
+  --steel-key: linear-gradient(108deg,#f6f7f759,transparent 45%,#f5f7f54a 62%,transparent),
+    linear-gradient(#f4f4f4,#969b9a 17%,#656b6a 49%,#787d7b 82%,#424645 95%,#c6c8c8);
+  --rim: inset 1px 1px 1px white,inset -1px -1px 1px #242622b3,
+    inset 0 0 0 2px #ffffff42, 0 0 0 1px #595b58,0 -1px 1px 1px #fff,0 2px 2px 1px #191919ac,0 3px 4px #12151254;
+  --recess: inset 1px 2px 3px #000b,inset -1px -1px 1px #fffa,0 1px 1px #fff9,0 -1px 1px #262626;
+  --lip: inset 0 2px 2px #101210ab, inset 0 -2px 2px #ffffffeb,inset 2px 0 2px #191b19a6,
+    inset -2px 0 2px #e6e8e4a6, inset 0 0 0 3px #8d8e8d55, 0 0 0 1px #525451, 0 1px 2px 2px #ffffffc7, 0 -1px 2px 1px #353632ab;
+  --glass: linear-gradient(180deg,#0b141b9c,#0b1118a8);
+  --scope: linear-gradient(180deg,#09131bb4,#080e15b6);
+  --well: inset 0 2px 4px #000e,inset 2px 0 3px #16181699,inset 0 -1px 2px #ffffffab,
+    0 0 0 1px #343634,0 -1px 1px 1px #454846,0 1px 1px 2px #fffffff0,0 2px 2px 2px #25272496;
+  --a2a-lcd-font: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --a2a-mono-font: 'SF Mono', Menlo, monospace;
+}
+html,body { background:#b8b9b6; color:var(--ink); font-family:var(--a2a-lcd-font); }
+button, input, select { font-family:inherit; }
+.metal-sheet {
+  position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
+  background:#c7c9cb;
+  box-shadow:inset 0 0 0 1px #636663, inset 0 2px 3px #fff;
+}
+.metal-sheet img {
+  position:absolute; width:100%; height:100%; display:block;
+  filter:grayscale(1) contrast(1.09);
+}
+.metal-sheet::after {
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(96deg,#1b1e2133,transparent 4%,#fff4 9%,transparent 20%,transparent 65%,#fff3 79%,#5b5e641f 94%,#ffffff4d 98%,#34373830),
+    linear-gradient(176deg,#fff5 0%,transparent 23%,#8c908e0d 32%,transparent 51%,#e1e3e211 63%,#15191c26 90%,#fff2 100%);
+  box-shadow:inset 0 0 0 1px #585b5c, inset 0 2px 3px #fff, inset 0 -3px 4px #34373899,
+    inset 3px 0 5px #fff9,inset -3px 0 5px #fff9;
+}
+.metal-legend {
+  position:absolute; top:0; left:0; right:0; height:30px; display:flex; align-items:center;
+  padding-left:89px; gap:9px; color:#203c25; font-size:14px; font-weight:710;
+  letter-spacing:.025em; text-shadow:0 1px 1px #fff; pointer-events:none;
+  background:linear-gradient(#fff5,#fff0 35%,#fff2 91%,#3335);
+  box-shadow:inset 0 1px 1px #fff,0 1px 1px #151714dc,0 2px 1px #fff9;
+}
+.metal-legend span {width:8px; height:8px; border-radius:50%;
+  box-shadow:0 1px 1px #111,0 -1px 1px #fff;
+  background:radial-gradient(circle at 41% 24%, white 18%,#ccc 35%,#747574 67%,#c4c6c3 88%);}
+.metal-legend img {
+  display:block; height:17px; width:auto; margin-right:12px;
+  filter:drop-shadow(0 1px 0 #ffffffda) drop-shadow(0 -0.5px 0 #0005);
+}
+.panel .tab {
+  background:linear-gradient(#383a39,#656764); color:#f1f3f0; box-shadow:var(--recess);
+  font-weight:650; letter-spacing:.06em; text-shadow:0 1px 2px #111; padding:5px 8px;
+}
+.panel .tab[aria-pressed=true] {
+  background:var(--chrome); box-shadow:var(--rim); color:#25412c; text-shadow:0 1px 1px #fffd;
+}
+.panel .tab:hover {filter:brightness(1.13);}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid #60ef33;outline-offset:2px;}
+.panelOutset {background:var(--plate);}
+.panelButton {background:var(--chrome);color:var(--ink);box-shadow:var(--rim);}
+.panelButton:hover:not(:disabled) {background:var(--chrome); filter:brightness(1.07);}
+.panelButton[aria-pressed=true],.panelButton[aria-pressed=true]:hover:not(:active) {
+  background:linear-gradient(#3d413e,#737770);color:var(--led);
+  box-shadow:inset 0 0 0 2px #88ff60, inset 0 2px 6px 2px #000c,0 0 1px 1px #21321b,0 0 6px #87ff4faa,0 1px 2px #fff;
+}
+:root {
+ --dial:conic-gradient(from 25deg,#f3f5f2,#898986 12%,#dadbd8 23%,#686966 36%,#e0e0df 49%,#787977 65%,#c9cac9 82%,#898b88 90%,#f3f5f2);
+}

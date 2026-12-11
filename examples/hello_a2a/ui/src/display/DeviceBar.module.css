@@ -1,0 +1,35 @@
+/* Modified by Herndon Dryhurst Studio for T3RM1NAT0R in 2026. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  --dropdown-font-size: 11px;
+}
+
+.dropdowns {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.75fr)
+    minmax(0, 1fr) 
+    minmax(0, 0.6fr) 
+    minmax(0, 1fr);
+  gap: 6px;
+}
+
+/* Wraps a dropdown for its error anchor; may shrink like the dropdowns. */
+.cell {
+  min-width: 0;
+}
+.bar {margin:17px 6px 6px;--dropdown-font-size:12px;}
+.dropdowns {grid-template-columns: .78fr 1.28fr .79fr 1.25fr;gap:12px;}
+.bar :global(.MuiButton-root) {color:var(--led)!important;text-shadow:var(--engraved);font-weight:580!important;background:transparent!important;box-shadow:none!important;padding:4px 42px 4px 4px!important;position:relative;}
+.bar :global(.MuiButton-root)>span:first-child {color:white!important;letter-spacing:.065em;font-weight:650;}
+.bar :global(.MuiButton-root)::after {content:"";position:absolute;right:5px;width:32px;height:32px;border-radius:50%;box-shadow:var(--rim);background:linear-gradient(#70fb42,#70fb42) center 2px/3px 11px no-repeat,var(--dial);border:1px solid #656564;top:50%;transform:translateY(-50%) rotate(var(--angle,0deg));}
+.dropdowns>:nth-child(2) {--angle:52deg;}
+.dropdowns>:nth-child(4) {--angle:121deg;}
+.bar :global(.MuiButton-root)::before {content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:repeating-conic-gradient(from -2deg,#afff8b 0deg 4deg,transparent 5deg 30deg);mask-image:radial-gradient(circle,transparent 55%,#000 58%);}
+@media(max-width:1150px){.bar :global(.MuiButton-root)::after,.bar :global(.MuiButton-root)::before{display:none;}.bar :global(.MuiButton-root){padding-right:3px!important;}.dropdowns{gap:6px;}}
+@media(max-height:700px){.bar{margin:9px 3px 0;}}

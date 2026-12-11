@@ -1,0 +1,27 @@
+T3RM1NAT0R
+An independent adaptation by Herndon Dryhurst Studio, 2026.
+https://github.com/HerndonDryhurstStudio/T3RM1NAT0R
+
+Based on Magenta RealTime 3 and the Hello A2A macOS application
+by the Magenta team at Google DeepMind and upstream contributors.
+Copyright 2026 Google LLC. Original copyright notices are retained.
+https://github.com/magenta/magenta-realtime/tree/2adbefaa4d312f8f795deb201d239560e58370eb
+
+This distribution includes selected Magenta RealTime C++ sources, the shared
+macOS and React host, the Hello A2A app, calibration illustrations, and the
+upstream demo audio, preset definitions and previews. The studio modified the
+native host, style conditioning, recording and performance controls, user
+interface and build system. The examples npm workspace and lockfile are
+reduced to the app and shared interface. The source code is distributed under
+the Apache License, Version 2.0. See LICENSE.
+
+Magenta RealTime 3 model by Google DeepMind, licensed under Creative Commons
+Attribution 4.0 International. The weights are downloaded separately and are
+unmodified. See MODEL-MRT3.md for the model card, terms and research citation.
+https://huggingface.co/google/magenta-realtime-3
+https://creativecommons.org/licenses/by/4.0/
+
+The chrome skull icon uses artwork generated with Google Gemini. The
+faceplate reflection uses artwork generated with OpenAI image generation.
+The T3RM1NAT0R name and visual identity are independent of Google.
+No affiliation with or endorsement by Google or Google DeepMind is implied.

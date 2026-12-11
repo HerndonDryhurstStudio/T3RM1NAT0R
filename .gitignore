@@ -1,0 +1,21 @@
+.build/
+build/
+.env
+.venv/
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+*.app/
+*.log
+*.wav
+*.WAV
+*.aif*
+*.mp3
+*.flac
+*.m4a
+*.mlxfn
+*.safetensors
+warp_presets/
+warp_effects.plist
+Warp Loops/

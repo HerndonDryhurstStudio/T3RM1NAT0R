@@ -1,0 +1,28 @@
+/* Copyright 2026 Herndon Dryhurst Studio. SPDX-License-Identifier: Apache-2.0 */
+.wrap,.head,.row {display:flex;align-items:center;gap:7px;}
+.wrap {position:relative;}
+.panel,.toast {position:absolute;top:calc(100% + 10px);left:-105px;z-index:20;background:linear-gradient(112deg,#9b9d99,#646663 55%,#888a87);border-radius:16px;box-shadow:var(--rim),0 12px 26px #0008;color:var(--led);font-size:12px;font-weight:600;text-shadow:var(--engraved);padding:16px;width:345px;display:grid;gap:13px;grid-template-columns:100%;}
+.toast {left:0;padding:9px 14px;width:max-content;background:#d7ffce;color:var(--ink);text-shadow:none;pointer-events:none;}
+.head b {flex:1;letter-spacing:.07em;color:white;}
+.panel button {background:var(--chrome);color:var(--ink);box-shadow:var(--rim);font:inherit;border:none;border-radius:6px;padding:7px;cursor:pointer;}
+.panel button:hover {filter:brightness(1.09);}
+.panel button[aria-pressed=true],.panel button:active {background:#29462c;color:var(--led);box-shadow:var(--recess),0 0 0 1px var(--lit);}
+.panel select,.readout {border:0;box-shadow:var(--well);border-radius:8px;min-width:0;width:100%;background:#272e2e;color:var(--led);padding:10px;font:inherit;}
+.row button {flex:1 0 auto;}
+.pads {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.pads button {height:54px;font-size:16px;background:linear-gradient(#535954,#343836);color:var(--led);border-radius:9px;box-shadow:var(--rim),inset 0 0 0 3px #353a34;}
+.pads button[aria-pressed=true] {background:#85fa60;color:#183215;box-shadow:var(--recess),0 0 9px #88ff6e;}
+.panel {gap:10px;max-height:calc(100vh - 116px);overflow:auto;}
+.scope {border-radius:8px;box-shadow:var(--well);padding:6px 8px;background:#1f2726;}
+.scope svg {display:block;width:100%;height:44px;}
+.trim {display:flex;gap:12px;margin:6px 0 1px;}
+.trim label {display:flex;align-items:center;font-size:10px;min-width:0;gap:3px;flex:1;}
+.trim input {margin:0;flex:1;width:0;accent-color:#83ed5b;}
+.trim output {width:27px;font-variant-numeric:tabular-nums;}
+.pads button {height:43px;}
+.pads button[aria-pressed=true]:not([data-playing=true]) {background:#3a5638;color:var(--led);}
+@media(max-height:700px){.panel{gap:8px;}.readout{padding:7px;}.scope svg{height:36px;}}
+.pads button {width:100%;}
+.row>div {flex:1;}
+.row>div button {width:100%;white-space:nowrap;}
+.wrap>div:first-child svg {font-size:20px;}

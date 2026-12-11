@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="22" viewBox="0 0 250 22">
+  <title>T3RM1NAT0R</title>
+  <defs>
+    <linearGradient id="engraving" x2="0" y2="1">
+      <stop stop-color="#0b1c16"/><stop offset=".48" stop-color="#214432"/>
+      <stop offset=".52" stop-color="#102c21"/><stop offset="1" stop-color="#183123"/>
+    </linearGradient>
+    <path id="T" d="M0 0H22V5H14V20H8V5H0Z"/>
+    <path id="R" fill-rule="evenodd" d="M0 0H19L22 3V11L18 14L23 20H15L10 13H6V20H0ZM6 5V9H16V5Z"/>
+  </defs>
+  <g transform="translate(4 1) skewX(-10)" fill="url(#engraving)" fill-rule="evenodd">
+    <use href="#T"/>
+    <path transform="translate(24)" d="M0 0H19L22 3V8L19 10L22 12V17L19 20H0V15H16V12H5V8H16V5H0Z"/>
+    <use href="#R" x="49"/>
+    <path transform="translate(75)" d="M0 20V0H8L14 10L20 0H28V20H22V8L16 18H12L6 8V20Z"/>
+    <path transform="translate(106)" d="M0 4L6 0H12V15H16V20H0V15H6V6L0 10Z"/>
+    <path transform="translate(125)" d="M0 0H7L17 11V0H23V20H16L6 9V20H0Z"/>
+    <path transform="translate(150)" d="M0 20L9 0H18L27 20H20L18.6 16H8.4L7 20ZM10.4 11H16.6L13.5 4Z"/>
+    <use href="#T" x="172"/>
+    <path transform="translate(196)" d="M0 4L4 0H19L23 4V16L19 20H4L0 16ZM6 5V13L14 5ZM17 7L9 15H17Z"/>
+    <use href="#R" x="222"/>
+  </g>
+</svg>
